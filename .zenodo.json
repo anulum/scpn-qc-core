@@ -1,0 +1,12 @@
+{
+  "title": "SCPN-QC-CORE",
+  "description": "Generic Hamiltonian construction, explicit numerical inputs, resource reservations, configuration and common runtime primitives.",
+  "creators": [
+    {
+      "name": "Šotek, Miroslav",
+      "orcid": "0009-0009-3560-0851"
+    }
+  ],
+  "license": "AGPL-3.0-or-later",
+  "upload_type": "software"
+}
