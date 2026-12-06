@@ -1,12 +1,19 @@
 {
-  "title": "SCPN-QC-CORE",
-  "description": "Generic Hamiltonian construction, explicit numerical inputs, resource reservations, configuration and common runtime primitives.",
   "creators": [
     {
+      "affiliation": "ANULUM",
       "name": "Šotek, Miroslav",
       "orcid": "0009-0009-3560-0851"
     }
   ],
+  "description": "Architecture-only repository validation tooling and design for the shared foundation of the SCPN quantum computing repositories: generic Kuramoto-XY Hamiltonian construction from explicit couplings and frequencies, memory and compile budgets with reservations, and runtime configuration. No builder or record schema is released.",
+  "keywords": [
+    "quantum computing",
+    "Hamiltonian construction",
+    "Kuramoto model",
+    "XY model"
+  ],
   "license": "AGPL-3.0-or-later",
+  "title": "SCPN QC Core",
   "upload_type": "software"
 }

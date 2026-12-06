@@ -5,12 +5,35 @@ Commercial license available
 © Code 2020–2026 Miroslav Šotek. All rights reserved.
 ORCID: 0009-0009-3560-0851
 Contact: www.anulum.li | protoscience@anulum.li
-SCPN-QC-CORE — repository construction preview
+SCPN-QC-CORE — repository foundation
 -->
-# Construction sequence
 
-Build one generic Hamiltonian from explicit couplings and frequencies. Export the legacy Workbench path and compare with the independent CORE import.
+# Roadmap
 
-Match ordered Pauli labels, CSC indices and data bytes, default copies, old callable identity and trusted historical pickle. Research absence must not break CORE.
+## Current foundation
 
-Install the candidate outside the source tree, verify a real consumer and exercise withdrawal before proposing an independent release.
+**Being qualified:**
+- repository identity and legal texts;
+- architecture and governance;
+- native documentation;
+- dedicated validation tools.
+
+**Domain capabilities and claims:** empty.
+
+## Capability milestones
+
+1. **Coupling inputs and the generic Hamiltonian builder,** checked against an independent reference.
+2. **Budgets and reservations,** with release after cancellation.
+3. **Runtime configuration, logging and paths,** and parity with SCPN Quantum Control at a pinned release.
+
+**Enrolled with every implementation change:**
+- strict native typing and linting;
+- native documentation;
+- meaningful statement and branch coverage;
+- affected boundary tests and benchmarks.
+
+**Requires its own evidence and explicit approval:**
+- moving any source from SCPN Quantum Control;
+- public activation and release.
+
+No availability date is promised. No performance or productivity gain is promised either.

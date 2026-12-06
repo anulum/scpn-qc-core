@@ -1,0 +1,12 @@
+{
+  "capabilities": [],
+  "claims": [],
+  "evidence_maturity": "architecture_only",
+  "lifecycle": "public_repository",
+  "qualified_owned_schema_ids": [],
+  "repository_name": "SCPN-QC-CORE",
+  "source_metadata": {
+    "path": "repository-domain.json",
+    "sha256": "06eebea8031ec88c5d6cb7a349aa3edecd420ae3aa98476b9c3727e7458de974"
+  }
+}
