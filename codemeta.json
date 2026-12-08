@@ -17,6 +17,7 @@
   "datePublished": "2026-12-08",
   "description": "Architecture-only repository validation tooling and design for the shared foundation of the SCPN quantum computing repositories: generic Kuramoto-XY Hamiltonian construction from explicit couplings and frequencies, memory and compile budgets with reservations, and runtime configuration. No builder or record schema is released.",
   "developmentStatus": "https://www.repostatus.org/#concept",
+  "identifier": "https://doi.org/10.5281/zenodo.24981602",
   "issueTracker": "https://github.com/anulum/scpn-qc-core/issues",
   "keywords": [
     "quantum computing",
