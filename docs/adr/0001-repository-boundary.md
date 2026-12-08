@@ -17,6 +17,7 @@ Every member of the group builds on the same Hamiltonian and runtime primitives.
 ## Decision
 
 **What SCPN QC Core owns:**
+
 - resource budget;
 - reservation;
 - runtime configuration;
@@ -41,6 +42,7 @@ Every member of the group builds on the same Hamiltonian and runtime primitives.
 **What it cannot qualify:** unimplemented schemas, checks or records.
 
 **Architectural consequences:**
+
 - Research-specific constants move to SCPN QC Research and register through entry points.
 - Every member reads one Hamiltonian contract and one budget contract.
 - A dependency between the group's repositories is a pinned local release (a wheel and its digest), never a sibling path or an editable install, and it points one way only.

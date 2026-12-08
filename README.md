@@ -33,6 +33,7 @@ SCPN QC Core is part of the **SCPN Quantum Computing Systems** group (SCPN-QUANT
 There is no build or reserve command, no registered record format, and no constructed Hamiltonian, budget or reservation.
 
 **What does not exist yet:**
+
 - a Hamiltonian builder or its CI;
 - a budget or reservation record;
 - a runtime configuration record;
@@ -62,6 +63,7 @@ There is no build or reserve command, no registered record format, and no constr
 **Downstream:** every other member of the group imports it; the group's tool repositories read its published records only.
 
 **Explicit non-claims and operating boundaries:**
+
 - The Hamiltonian builder is generic: research-specific constants and adapters register through entry points that SCPN QC Research owns.
 - This project never imports SCPN QC Research or any member that depends on it.
 - A reservation above its budget, an invalid unit or a forbidden import is refused, never adjusted.
@@ -70,6 +72,7 @@ There is no build or reserve command, no registered record format, and no constr
 ## Current tooling
 
 Repository controls inspect:
+
 - metadata and source attribution;
 - workflows and dependency alignment;
 - native documentation and repository inventory;
@@ -92,6 +95,7 @@ None of the planned record schemas is registered or qualified by this foundation
 Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
 
 **Not claimed:**
+
 - a hosted service, released package or DOI;
 - a public CI status;
 - a constructed Hamiltonian, a budget or a reservation.
@@ -117,6 +121,7 @@ Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is a
 </p>
 
 ## Text and data mining reservation
+
 The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
 works in this repository for text and data mining, including the collection of
 this content for, and its use in, training, fine-tuning or evaluating machine

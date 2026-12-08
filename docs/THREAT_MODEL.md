@@ -23,11 +23,13 @@ Foundation qualification is in progress.
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
+
 - coupling matrices and frequency vectors;
 - configuration files and environment settings;
 - budget and reservation requests.
 
 They grant no authority to:
+
 - raise a budget;
 - import a research module;
 - change a recorded term order.

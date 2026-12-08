@@ -1,0 +1,33 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "author": [
+    {
+      "affiliation": {
+        "name": "ANULUM",
+        "type": "Organization"
+      },
+      "email": "protoscience@anulum.li",
+      "familyName": "Šotek",
+      "givenName": "Miroslav",
+      "id": "https://orcid.org/0009-0009-3560-0851",
+      "type": "Person"
+    }
+  ],
+  "codeRepository": "https://github.com/anulum/scpn-qc-core",
+  "description": "Architecture-only repository validation tooling and design for the shared foundation of the SCPN quantum computing repositories: generic Kuramoto-XY Hamiltonian construction from explicit couplings and frequencies, memory and compile budgets with reservations, and runtime configuration. No builder or record schema is released.",
+  "developmentStatus": "https://www.repostatus.org/#concept",
+  "issueTracker": "https://github.com/anulum/scpn-qc-core/issues",
+  "keywords": [
+    "quantum computing",
+    "Hamiltonian construction",
+    "Kuramoto model",
+    "XY model"
+  ],
+  "license": "https://spdx.org/licenses/AGPL-3.0-or-later",
+  "name": "SCPN QC Core",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "type": "SoftwareSourceCode",
+  "url": "https://anulum.li/"
+}

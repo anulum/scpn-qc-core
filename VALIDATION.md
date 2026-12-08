@@ -13,6 +13,7 @@ SCPN-QC-CORE — repository foundation
 This checkout's repository foundation is under qualification. Another repository's tests or coverage do not qualify it.
 
 **Not qualified here:**
+
 - any record schema;
 - any Hamiltonian, budget or reservation;
 - parity with SCPN Quantum Control.
@@ -20,6 +21,7 @@ This checkout's repository foundation is under qualification. Another repository
 ## Maintained scope
 
 The Python repository controls and their dedicated tests are enrolled in:
+
 - Ruff linting and formatting;
 - strict mypy;
 - native NumPy-style documentation;
@@ -43,6 +45,7 @@ The Python repository controls and their dedicated tests are enrolled in:
 - **Workflows.** A static workflow policy check is not hosted execution.
 
 **The maintained repository controls do not establish:**
+
 - domain correctness;
 - a release or DOI;
 - hosted acceptance.
