@@ -37,6 +37,6 @@ SCPN-QC-CORE — repository foundation
 **Requires its own evidence and explicit approval:**
 
 - moving any source from SCPN Quantum Control;
-- public activation and release.
+- a package release.
 
 No availability date is promised. No performance or productivity gain is promised either.
