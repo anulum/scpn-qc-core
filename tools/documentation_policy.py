@@ -75,6 +75,9 @@ API_MODULES = frozenset(
         "repository_policy",
         "repository_tree",
         "repository_git",
+        "foundation_facts",
+        "foundation_pins",
+        "check_shared_tools",
     }
 )
 PRIVATE_PARTS = frozenset({"internal", ".coordination", "agentic-shared", "agentic_project_memory"})
