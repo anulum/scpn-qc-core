@@ -12,7 +12,7 @@ scope = "local_scaffold"
 code_paths = ["tools", "tests"]
 
 [schedule]
-scorecard_minute = 13
+scorecard_cron = "13 4 * * 1"
 
 [pins]
 "dependency-provenance.json" = "b80727ef7da5ba717a74cf6b585f42532d2eb4d8ef1d5b31d446dceaacebefb8"

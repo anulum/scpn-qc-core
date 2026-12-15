@@ -18,6 +18,8 @@ SCPN-QC-CORE — repository foundation
 
 ### Changed
 
+- The shared foundation tools move to release 0.2.0: the repository's Scorecard schedule is now one fact, the
+  whole schedule its workflow states, instead of a minute with the hour fixed in the tools.
 - The receipt-pinning tools (workflow rules, dependency alignment, native tool bootstrap) are now one shared
   release, identical in every foundation; this repository's own data moved to `tools/foundation.toml`. Two new
   preflight checks prove that the shared files are exactly their release (`shared-tools`) and that every pinned

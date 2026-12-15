@@ -40,7 +40,10 @@ def test_a_sample_reads_back_every_fact() -> None:
     ("change", "reason"),
     [
         (lambda s: s + "\n[extra]\n", "tables must be exactly"),
-        (lambda s: s.replace("[schedule]\nscorecard_minute = 13\n", ""), "tables must be exactly"),
+        (
+            lambda s: s.replace('[schedule]\nscorecard_cron = "13 4 * * 1"\n', ""),
+            "tables must be exactly",
+        ),
         (
             lambda s: s.replace("[repository]", "repository = 1\n[ignored]"),
             "tables must be exactly",
@@ -49,11 +52,13 @@ def test_a_sample_reads_back_every_fact() -> None:
             lambda s: s.replace('scope = "local_scaffold"', 'scope = "local_scaffold"\nextra = 1'),
             "keys must be exactly",
         ),
-        (lambda s: s.replace("scorecard_minute = 13", 'scorecard_minute = "13"'), "expected int"),
         (
-            lambda s: s.replace("scorecard_minute = 13", "scorecard_minute = 60"),
-            "expected a minute",
+            lambda s: s.replace('scorecard_cron = "13 4 * * 1"', "scorecard_cron = 13"),
+            "expected str",
         ),
+        (lambda s: s.replace("13 4 * * 1", "60 4 * * 1"), "minute hour"),
+        (lambda s: s.replace("13 4 * * 1", "13 24 * * 1"), "minute hour"),
+        (lambda s: s.replace("13 4 * * 1", "13 4 1 * 1"), "minute hour"),
         (lambda s: s.replace('name = "EXAMPLE"', 'name = "example"'), "expected a name"),
         (lambda s: s.replace('scope = "local_scaffold"', 'scope = "other"'), "expected one of"),
         (lambda s: s.replace('["tools", "tests"]', '["tests", "tools"]'), "ordered subset"),

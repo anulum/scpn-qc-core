@@ -9,14 +9,14 @@
 
 The shared tools are one release, identical in every repository. What differs between
 repositories is data: the repository's name, its scope, the folders that hold its code, the
-minute of its weekly Scorecard run, and the digests and sizes of the receipts the tools pin. That
+schedule of its weekly Scorecard run, and the digests and sizes of the receipts the tools pin. That
 data lives in ``tools/foundation.toml`` beside the tools, and nowhere else. It is read once, when
 a tool is imported, and checked completely: an unknown table or key, a missing one, a wrong type
 or a malformed digest refuses the whole file, so that no tool runs on a partial fact.
 
 >>> facts = parse_facts(SAMPLE)
->>> facts.name, facts.scope, facts.scorecard_minute
-('EXAMPLE', 'local_scaffold', 13)
+>>> facts.name, facts.scope, facts.scorecard_cron
+('EXAMPLE', 'local_scaffold', '13 4 * * 1')
 >>> facts.rejection_variable
 'EXAMPLE_REJECTION_PYTHON'
 """
@@ -34,10 +34,11 @@ CODE_FOLDERS = ("src", "tools", "tests")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 NAME = re.compile(r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*")
 RECEIPT = re.compile(r"[a-z][a-z0-9-]*\.json")
+CRON = re.compile(r"([1-5]?[0-9]) (1?[0-9]|2[0-3]) \* \* [0-6]")
 #: The tables and keys of the facts file, each with the type its value must have.
 LAYOUT: dict[str, dict[str, type]] = {
     "repository": {"name": str, "scope": str, "code_paths": list},
-    "schedule": {"scorecard_minute": int},
+    "schedule": {"scorecard_cron": str},
 }
 SAMPLE = """
 [repository]
@@ -46,7 +47,7 @@ scope = "local_scaffold"
 code_paths = ["tools", "tests"]
 
 [schedule]
-scorecard_minute = 13
+scorecard_cron = "13 4 * * 1"
 
 [pins]
 "workflow-provenance.json" = "{digest}"
@@ -72,8 +73,9 @@ class Facts:
         ``local_scaffold`` before a capability is implemented, ``implemented_capability`` after.
     code_paths : tuple of str
         The folders that hold code, in the order ``src``, ``tools``, ``tests``.
-    scorecard_minute : int
-        Minute of the weekly Scorecard run, spread between repositories.
+    scorecard_cron : str
+        Schedule of the weekly Scorecard run (minute, hour, any day of month and month, one weekday),
+        spread between repositories.
     pins : dict
         SHA-256 of each pinned receipt, by repository-relative name.
     sizes : dict
@@ -83,7 +85,7 @@ class Facts:
     name: str
     scope: str
     code_paths: tuple[str, ...]
-    scorecard_minute: int
+    scorecard_cron: str
     pins: dict[str, str]
     sizes: dict[str, int]
 
@@ -188,10 +190,10 @@ def parse_facts(text: str) -> Facts:
 
     Examples
     --------
-    >>> parse_facts(SAMPLE.replace("13", "60"))
+    >>> parse_facts(SAMPLE.replace("13 4", "60 4"))
     Traceback (most recent call last):
     ...
-    foundation_facts.FactsError: schedule.scorecard_minute: expected a minute from 0 to 59
+    foundation_facts.FactsError: schedule.scorecard_cron: expected "minute hour * * weekday"
     """
     try:
         document: dict[str, object] = tomllib.loads(text)
@@ -200,11 +202,11 @@ def parse_facts(text: str) -> Facts:
     if set(document) != {*LAYOUT, "pins", "sizes"}:
         raise FactsError(f"tables must be exactly {sorted({*LAYOUT, 'pins', 'sizes'})}")
     fields = _fields(document)
-    name, scope, paths, minute = (
+    name, scope, paths, cron = (
         fields["name"],
         fields["scope"],
         fields["code_paths"],
-        fields["scorecard_minute"],
+        fields["scorecard_cron"],
     )
     if not isinstance(name, str) or not NAME.fullmatch(name):
         raise FactsError("repository.name: expected a name in capitals and hyphens")
@@ -214,8 +216,8 @@ def parse_facts(text: str) -> Facts:
         raise FactsError(
             f"repository.code_paths: expected a nonempty ordered subset of {list(CODE_FOLDERS)}"
         )
-    if not isinstance(minute, int) or not 0 <= minute <= 59:
-        raise FactsError("schedule.scorecard_minute: expected a minute from 0 to 59")
+    if not isinstance(cron, str) or not CRON.fullmatch(cron):
+        raise FactsError('schedule.scorecard_cron: expected "minute hour * * weekday"')
     pins = _receipts(document, "pins", str)
     if not all(isinstance(value, str) and DIGEST.fullmatch(value) for value in pins.values()):
         raise FactsError("pins: every pin must be a lowercase SHA-256")
@@ -226,7 +228,7 @@ def parse_facts(text: str) -> Facts:
         name=name,
         scope=str(scope),
         code_paths=tuple(str(path) for path in paths),
-        scorecard_minute=minute,
+        scorecard_cron=cron,
         pins={str(key): str(value) for key, value in pins.items()},
         sizes={str(key): int(str(value)) for key, value in sizes.items()},
     )

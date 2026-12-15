@@ -45,7 +45,7 @@ PUBLICATION_ACTION = "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee95
 PUBLICATION_SCOPE = "$" + "{{ github.event.repository.private == false }}"
 PUBLICATION_TRIGGERS: dict[str, object] = {
     "push": {"branches": ["main"]},
-    "schedule": [{"cron": f"{FACTS.scorecard_minute} 4 * * 1"}],
+    "schedule": [{"cron": FACTS.scorecard_cron}],
 }
 PUBLICATION_STEPS: list[dict[str, object]] = [
     HARDEN_STEP,
