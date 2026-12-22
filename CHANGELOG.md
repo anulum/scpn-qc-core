@@ -14,6 +14,11 @@ SCPN-QC-CORE — repository foundation
 
 ### Added
 
+- The accessibility and pin tests no longer replace a function, a limit or an environment. They run the real check on
+  a site one page above its limit and in a process whose temporary directory is too long for a browser socket, and the
+  real pin tool on two files that pin each other and on an index Git cannot read. The shared foundation tools are
+  release 0.2.2, which also holds the contract of the release workflow for repositories that define a distribution,
+  with a test of that contract.
 - The README carries the Zenodo DOI badge of the release archive's concept record and one sentence on the archive; CITATION.cff and codemeta.json state the concept DOI, and the documentation check accepts that one DOI and refuses every other.
 
 ### Changed
