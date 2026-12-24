@@ -23,6 +23,9 @@ SCPN-QC-CORE — repository foundation
 
 ### Changed
 
+- The source-provenance check accepts headers and sidecar records that end in any year from 2026 to the current UTC
+  year, the same year in both copyright lines. Before, it accepted only 2026 and would have refused every file written
+  in 2027.
 - The shared foundation tools move to release 0.2.0: the repository's Scorecard schedule is now one fact, the
   whole schedule its workflow states, instead of a minute with the hour fixed in the tools.
 - The receipt-pinning tools (workflow rules, dependency alignment, native tool bootstrap) are now one shared
