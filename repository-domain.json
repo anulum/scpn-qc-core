@@ -16,9 +16,9 @@
   "qualified_owned_schema_ids": [],
   "repository_name": "SCPN-QC-CORE",
   "tooling_python": {
-    "actual_version": "3.13.16",
+    "actual_version": "3.13.18",
     "design_baseline": "3.13",
-    "development_lock_sha256": "844a11c78192620b5591cc6d91f9b21c9a68e179bca397f62c455ffe61c5c3d0",
+    "development_lock_sha256": "47620d66bc6b7cd8c0782736dc7c5381e8dd6cd97494cf87acd1f9050e0a3177",
     "supported_range": ">=3.13.16,<3.14"
   },
   "validation_profile": {
